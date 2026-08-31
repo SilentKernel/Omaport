@@ -1,0 +1,28 @@
+# A throwaway SFTP server for the end-to-end demo, and nothing else.
+#
+# Not part of ./bin/test: the suite must stay runnable on a machine with no
+# Docker. `tests/sftp/demo.sh` brings this up, drives Omaport against it, and
+# tears it down again — including its volume.
+#
+# Published on 127.0.0.1 only, so nothing outside this machine can reach it.
+# The credentials below are generated per run (the key) or literal and
+# throwaway (the password, which exists so `xdg-open sftp://…` has something
+# to authenticate with).
+services:
+  sftp:
+    image: atmoz/sftp:alpine
+    ports:
+      - "127.0.0.1:2222:22"
+    volumes:
+      - ./.keys/demo.pub:/home/demo/.ssh/keys/demo.pub:ro
+      # A named volume rather than a bind mount: the served directory then
+      # belongs to the container's own user, and `compose down -v` takes it
+      # with it. What the server holds is read back with `docker exec`.
+      - upload:/home/demo/upload
+      - ./sftp.d-chown.sh:/etc/sftp.d/chown.sh:ro
+    # user:password:uid:gid:dirs — naming `upload` is what makes atmoz create it
+    # and chown it to the user; without it the mount stays root-owned.
+    command: demo:omaport-demo:1001:100:upload
+
+volumes:
+  upload:

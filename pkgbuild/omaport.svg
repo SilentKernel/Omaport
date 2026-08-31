@@ -1,0 +1,58 @@
+<svg width="512" height="512" viewBox="0 0 576 576" xmlns="http://www.w3.org/2000/svg">
+  <!-- Omaport's own mark: a lighthouse, which is what a port shows you first.
+       Traced from assets/logo.png and rebuilt as solid blocks on a clean
+       18x18 grid, so it still reads at 16 px and loses nothing when flattened
+       to one colour: the lamp is a gap in the silhouette, not a bright shape
+       painted over it.
+
+       The viewBox is 576, not 512, because 576 = 18 x 32: one grid unit is a
+       whole 32 units of user space and every block edge below is an exact
+       multiple of it. The tile is the same shape omacut's icon uses: at
+       512 it would read x=16 y=16 w=480 h=480 rx=112; here every number is
+       scaled by 576/512 so the two icons stay siblings.
+
+       The source art measured out onto half-units, with three taper steps
+       (7.49, 7.15, 6.96, 6.73) too close together to survive a 16 px render
+       or a 32-unit grid. They are one step here. What is kept is what makes
+       a lighthouse read at a glance: a lamp room pinched between two
+       overhanging galleries, a shaft that widens once, and a broad footing.
+
+       The mark spans cols 5-13 and rows 3-15: 8 x 12 units, centred on the
+       tile in both directions. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2c2f"/>
+      <stop offset="1" stop-color="#161618"/>
+    </linearGradient>
+    <!-- userSpaceOnUse so every block of the tower shares one gradient:
+         per-shape gradients would draw a visible seam where they meet. The
+         span is the mark's own bounding box, rows 3 to 15. -->
+    <linearGradient id="mark" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="480">
+      <stop offset="0" stop-color="#9ec1ff"/>
+      <stop offset="1" stop-color="#5b8cf0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- The tile. First in document order, and the outermost shape there is:
+       nothing sits behind it, so the corners outside the radius are whatever
+       the launcher paints. -->
+  <rect x="18" y="18" width="540" height="540" rx="126" fill="url(#ground)"/>
+
+  <g fill="url(#mark)">
+    <!-- Lamp roof, cols 7-11 -->
+    <rect x="224" y="96" width="128" height="32"/>
+    <!-- Upper gallery, cols 6-12: overhangs the lamp room on both sides -->
+    <rect x="192" y="128" width="192" height="32"/>
+    <!-- The lamp room is these two walls and nothing between them. The gap at
+         cols 8-10, rows 5-7 is the light: a hole, so it survives flattening. -->
+    <rect x="224" y="160" width="32" height="64"/>
+    <rect x="320" y="160" width="32" height="64"/>
+    <!-- Lower gallery, cols 6-12 -->
+    <rect x="192" y="224" width="192" height="32"/>
+    <!-- Shaft, cols 7-11, then widening once to cols 6-12 -->
+    <rect x="224" y="256" width="128" height="96"/>
+    <rect x="192" y="352" width="192" height="96"/>
+    <!-- Footing, cols 5-13: the widest thing on the tile -->
+    <rect x="160" y="448" width="256" height="32"/>
+  </g>
+</svg>

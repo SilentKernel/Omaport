@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+
+# The Makefile is where the build actually lives. This stays because AGENTS.md,
+# the README and pkgbuild/PKGBUILD all say ./bin/build, and because a one-word
+# command is worth keeping.
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+
+exec make -C "$ROOT" build

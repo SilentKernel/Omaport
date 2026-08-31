@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Omaport
+GenericName=File Transfer
+Comment=Browse and transfer files over SFTP, FTP, WebDAV, S3 and more
+Exec=omaport %u
+Icon=omaport
+Terminal=false
+MimeType=x-scheme-handler/sftp;x-scheme-handler/ftp;x-scheme-handler/ftps;x-scheme-handler/webdav;x-scheme-handler/dav;x-scheme-handler/davs;x-scheme-handler/smb;
+Categories=Network;FileTransfer;Utility;
+Keywords=sftp;ftp;webdav;s3;cloud;transfer;rclone;
+StartupWMClass=omaport

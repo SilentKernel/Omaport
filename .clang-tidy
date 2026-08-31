@@ -1,0 +1,49 @@
+# What `make tidy` enforces, and what clangd shows you while you type — one
+# file, so an editor cannot disagree with the build.
+#
+# Every exclusion below is here because the check cannot be satisfied against
+# Qt, not because it is inconvenient. A finding that stands for a real defect is
+# fixed, never configured away.
+#
+#   include-cleaner                is unusable against Qt's transitive headers
+#   non-private-member-variables   fires on every field of the plain structs
+#                                  (ListingEntry, Transfer, Bookmark) that exist
+#                                  precisely to be plain
+#   easily-swappable-parameters    flags any two adjacent QStrings, which is most
+#                                  of an fs/path/label API
+#   use-internal-linkage           wants the QTEST_MAIN classes in an anonymous
+#                                  namespace, where moc cannot reach them
+#   const-correctness              fires inside QTRY_COMPARE's own expansion
+#   no-recursion                   objects to walking the QQuickItem scene, which
+#                                  is a tree and is walked recursively on purpose
+#   enum-size                      every hit is a Q_ENUM or a model role crossing
+#                                  moc and QML, where the meta-object system
+#                                  fixes the underlying type
+Checks: >
+  -*,
+  clang-analyzer-*,
+  bugprone-*,
+  performance-*,
+  misc-*,
+  -misc-include-cleaner,
+  -misc-non-private-member-variables-in-classes,
+  -bugprone-easily-swappable-parameters,
+  -misc-use-internal-linkage,
+  -misc-const-correctness,
+  -misc-no-recursion,
+  -performance-enum-size
+
+WarningsAsErrors: '*'
+HeaderFilterRegex: 'src/.*'
+
+CheckOptions:
+  # QAbstractItemModel counts in `int` (rowCount, beginInsertRows) and OpenSSL
+  # takes `int` lengths, while every Qt container answers in qsizetype. The
+  # conversion at that boundary is the API's, not ours, and casting at all ~30
+  # sites would document nothing.
+  #
+  # Narrowed to those two types on purpose: `long long` is deliberately absent,
+  # so the qint64 -> double conversions in src/transfers.cpp still fail the
+  # build. Losing precision is a different thing from crossing an int API.
+  - key: bugprone-narrowing-conversions.IgnoreConversionFromTypes
+    value: 'qsizetype;size_t'

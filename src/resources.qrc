@@ -1,0 +1,22 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="BookmarkList.qml">BookmarkList.qml</file>
+        <file alias="ConnectionDialog.qml">ConnectionDialog.qml</file>
+        <file alias="Browser.qml">Browser.qml</file>
+        <file alias="FilePane.qml">FilePane.qml</file>
+        <file alias="LocalPane.qml">LocalPane.qml</file>
+        <file alias="PathBar.qml">PathBar.qml</file>
+        <file alias="ErrorBar.qml">ErrorBar.qml</file>
+        <file alias="EmptyState.qml">EmptyState.qml</file>
+        <file alias="Glyph.qml">Glyph.qml</file>
+        <file alias="AccentButton.qml">AccentButton.qml</file>
+        <file alias="HelpSheet.qml">HelpSheet.qml</file>
+        <file alias="PreferencesDialog.qml">PreferencesDialog.qml</file>
+        <file alias="ExportDialog.qml">ExportDialog.qml</file>
+        <file alias="InfoPanel.qml">InfoPanel.qml</file>
+        <file alias="PermissionsEditor.qml">PermissionsEditor.qml</file>
+        <file alias="TransferPanel.qml">TransferPanel.qml</file>
+        <file alias="TransferRow.qml">TransferRow.qml</file>
+    </qresource>
+</RCC>

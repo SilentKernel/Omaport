@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+set -eu
+
+# Builds what changed and runs every suite in parallel through CTest. The
+# suites themselves are listed in tests/CMakeLists.txt.
+#
+# Arguments are passed to ctest, so the everyday narrowings work:
+#   ./bin/test -R theme          only the theme suite
+#   ./bin/test --rerun-failed    just what broke last time
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+
+make -C "$ROOT" build
+
+if command -v nproc >/dev/null 2>&1; then
+  JOBS="$(nproc)"
+else
+  JOBS=1
+fi
+
+# Headless: the suites build QQuickWindows and must not need a compositor.
+# Set on each test in tests/CMakeLists.txt too, so a bare ctest is headless as
+# well; repeated here for anyone reading this script on its own.
+QT_QPA_PLATFORM=offscreen
+export QT_QPA_PLATFORM
+
+exec ctest --test-dir "$ROOT/build" --output-on-failure --parallel "$JOBS" "$@"

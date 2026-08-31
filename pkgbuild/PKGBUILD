@@ -1,0 +1,28 @@
+# Maintainer: Ludovic Frank <ludo@hey.com>
+
+pkgname=omaport
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Native file-transfer client for Omarchy, built with Qt Quick and rclone'
+arch=('x86_64')
+url='https://github.com/SilentKernel/omaport'
+license=('MIT')
+install='omaport.install'
+depends=('rclone' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'xdg-desktop-portal' 'libsecret' 'openssl')
+makedepends=('gcc' 'make' 'cmake' 'ninja' 'qt6-base' 'qt6-declarative' 'qt6-svg' 'openssl')
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/.."
+  # Release, and to /usr rather than the ~/.local the Makefile defaults to.
+  make BUILD_TYPE=Release PREFIX=/usr build
+}
+
+package() {
+  cd "$startdir/.."
+  # The binary, the desktop entry, the icon and the licence all come from the
+  # install() rules in CMakeLists.txt, so the package and `make install` put the
+  # same files in the same places.
+  DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,19 @@
+/build/
+/pkg/
+/pkgbuild/pkg/
+/pkgbuild/src/
+*.pkg.tar.*
+*.src.tar.*
+*.o
+*.moc
+moc_*.cpp
+qrc_*.cpp
+.qmake.stash
+# No bare `Makefile` rule here. Ours is hand-written and must ship: `bin/build`
+# execs `make -C .`, so a clone without it cannot build at all. Everything a
+# generator would emit lands in /build/, which is ignored above.
+
+# The SFTP demo generates these per run; neither is ours to keep.
+/tests/sftp/.keys/
+/build/sftp_demo/
+/build/agent_demo/
